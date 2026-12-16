@@ -1,172 +1,195 @@
 
 # Structural Credit Risk and Corporate Bond Relative Value
 
-**Anne Akpabio | Fixed Income Quantitative Research**  
-David S. Kidwell Funds Enterprise, Carlson School of Management  
-2026
+**Anne Akpabio**  
+David S. Kidwell Funds Enterprise  
+Carlson School of Management, University of Minnesota  
+*Quantitative Fixed Income Research | 2026*
 
-## Overview
+### Abstract
 
 This research examines the relationship between equity market characteristics, issuer fundamentals, and corporate credit spreads within investment-grade fixed-income markets.
 
-The project draws on Merton's structural credit risk framework to investigate whether observable equity and fundamental risk factors explain differences in credit spread levels, changes in spreads, and subsequent credit repricing. The broader objective is to evaluate how these factors can inform fundamental credit research, relative-value analysis, and fixed-income portfolio management.
+Drawing on Merton's structural credit risk framework, the analysis investigates whether equity-implied and fundamental risk factors explain corporate credit spread levels, contemporaneous spread movements, and subsequent credit repricing. The research evaluates the incremental predictive contribution of structural risk factors relative to information already reflected in corporate bond spreads.
 
-## Research Evolution
+The findings support the relevance of equity volatility, financial leverage, and equity momentum in explaining credit spread behavior, while highlighting the limitations of these factors as independent forward-looking signals.
 
-The initial phase of this research focused on modeling investment-grade credit default swap (CDS) spreads using structural risk factors and econometric methods.
+### 1. Research Background
 
-That analysis established the theoretical and methodological foundation for the subsequent corporate bond research. The framework was then extended to option-adjusted spreads (OAS), allowing for a more direct examination of credit risk and relative value across individual securities, issuers, and maturity segments.
+The initial phase of this research focused on modeling investment-grade credit default swap (CDS) spreads through structural credit risk factors and econometric methods.
 
-The expanded research progressed through the following stages:
+This earlier analysis established the theoretical and empirical foundation for the expanded corporate bond research. The framework was subsequently extended to option-adjusted spreads (OAS), enabling the examination of credit risk across individual securities, issuers, and maturity segments.
 
-1. Structural credit risk modeling using CDS spreads.
-2. Extension of the framework to corporate bond OAS.
-3. Estimation of structural factor sensitivities using cross-sectional and panel regressions.
-4. Analysis of contemporaneous and forward credit spread movements.
-5. Evaluation of predictive performance across forecast horizons.
-6. Assessment of incremental forecasting value relative to existing credit spread and mean-reversion benchmarks.
+| Research Phase | Focus |
+| :--- | :--- |
+| CDS Spread Modeling | Structural determinants of credit default swap spreads |
+| Corporate Bond Extension | Application of structural factors to corporate bond OAS |
+| Dynamic Credit Analysis | Contemporaneous and lagged relationships between equity and credit markets |
+| Predictive Modeling | Evaluation of forward credit spread movements |
+| Relative-Value Analysis | Assessment of structural factors relative to existing spread valuation measures |
 
-The results presented below relate to the expanded corporate bond OAS research.
+The empirical results presented in this report relate to the expanded corporate bond OAS research.
 
-## Research Questions
+### 2. Research Objectives
 
-- Which structural and equity-implied risk factors explain differences in corporate credit spreads?
-- How do changes in equity performance, volatility, and leverage relate to credit spread movements?
-- Do these relationships persist after accounting for issuer characteristics and broader market conditions?
-- Can equity market information anticipate future credit repricing?
-- Do structural risk factors provide incremental predictive value beyond existing spread valuation measures?
+- Identify structural and equity-implied determinants of corporate credit spreads.
+- Quantify the direction, magnitude, and statistical significance of factor sensitivities.
+- Evaluate the stability of these relationships across issuers, securities, sectors, and maturity segments.
+- Examine whether equity market information anticipates subsequent corporate credit repricing.
+- Assess the incremental predictive contribution of structural factors beyond existing spread valuation measures.
 
-## Theoretical Framework
+### 3. Theoretical Framework
 
-The research is grounded in Merton's (1974) structural credit risk model, which characterizes equity as a contingent claim on the underlying value of a firm's assets.
+The research is motivated by Merton's (1974) structural credit risk model, which characterizes corporate equity as a contingent claim on the underlying value of a firm's assets.
 
-At debt maturity, equity value can be expressed as:
+At debt maturity, the value of equity is given by:
 
-$$
-E_T = \max(V_T-D,0)
-$$
+```math
+E_T = \max(V_T-D,\;0)
+```
 
 where:
 
-- $E_T$ is equity value at debt maturity.
-- $V_T$ is firm asset value at debt maturity.
-- $D$ is the promised debt repayment.
+- $E_T$ denotes equity value at debt maturity.
+- $V_T$ denotes firm asset value at debt maturity.
+- $D$ denotes the promised debt repayment.
 
-Under the simplified structural framework, default occurs when firm asset value falls below its debt obligations. Credit risk is therefore influenced by the relationship between firm asset value, leverage, and asset uncertainty.
+Under the simplified structural framework, default occurs when firm asset value falls below its debt obligations:
 
-The empirical research uses observable equity market and balance-sheet characteristics as proxies for these underlying structural relationships.
+```math
+V_T < D
+```
 
-| Factor | Economic Interpretation |
-|---|---|
-| Financial Leverage | Debt obligations relative to the firm's financial resources and asset base |
-| Equity Volatility | Market-implied uncertainty surrounding the firm's residual equity value |
-| Equity Momentum | Changes in investors' assessment of firm value and financial prospects |
+Credit risk is consequently influenced by firm asset value, leverage, and asset uncertainty. Because firm asset value and asset volatility are not directly observable, the empirical framework incorporates observable equity-market and balance-sheet characteristics as proxies for the underlying structural relationships.
+
+| Risk Factor | Financial Interpretation |
+| :--- | :--- |
+| Financial Leverage | Debt obligations relative to the firm's asset base and financial resources |
+| Equity Volatility | Market-implied uncertainty surrounding firm equity value |
+| Equity Momentum | Changes in market expectations of firm value and financial prospects |
 | Current OAS | Prevailing market compensation for corporate credit exposure |
 | Relative OAS | Spread compensation relative to historical levels and comparable issuers |
 
-The framework is Merton-inspired rather than a calibrated structural default probability model. Equity momentum represents an empirical extension of the original theoretical framework.
+The empirical framework is Merton-inspired rather than a calibrated structural default probability model. Equity momentum represents an empirical extension of the original theoretical framework.
 
-## Data
+### 4. Data and Research Universe
 
-The corporate bond analysis utilizes weekly Bloomberg data covering January 2019 through September 2026.
+The analysis utilizes historical Bloomberg corporate bond, equity market, and issuer-level financial data covering January 2019 through September 2026.
 
 | Dataset Characteristics | Coverage |
-|---|---:|
+| :--- | ---: |
 | Usable Bond-Level Observations | 853,496 |
 | U.S. Corporate Bonds | 4,529 |
 | Issuers | 631 |
 | Weekly Observation Dates | 404 |
-| Sample Period | January 2019 – September 2026 |
+| Sample Period | 2019–2026 |
 | Primary Data Source | Bloomberg |
 
-The research is conducted across three principal observation levels:
+#### Analytical Granularity
 
 | Observation Level | Research Application |
-|---|---|
+| :--- | :--- |
 | Issuer | Evaluation of aggregate issuer credit risk |
-| Issuer–Maturity Bucket | Analysis of credit risk across different maturity segments |
-| Individual Security | Evaluation of bond-specific spread behavior |
+| Issuer–Maturity Bucket | Examination of credit risk across maturity segments |
+| Individual Security | Analysis of bond-specific credit spread behavior |
+| Sector and Subsector | Industry-level analysis and relative-value comparisons |
 
-Sector and subsector classifications are also used to examine industry-level relationships and construct relative-value comparisons.
+Individual regression samples vary according to the model specification, data availability, sample matching requirements, and forecasting horizon.
 
-Individual regression samples vary depending on data availability, model specification, matching requirements, and forecasting horizon.
+### 5. Quantitative Methodology
 
-## Methodology
-
-### Factor Construction
+#### 5.1 Factor Construction
 
 The explanatory variables incorporate measures of financial leverage, equity volatility, and equity price performance.
 
-Equity returns and volatility are evaluated across multiple measurement windows. Accounting-based leverage measures are examined at quarterly frequency to better reflect the timing of financial reporting.
+Equity returns and volatility are evaluated across multiple measurement windows. Accounting-based leverage measures are examined at quarterly frequency, with an approximate 45-day reporting lag to better reflect the availability of financial information.
 
 Both factor levels and changes in factors are considered to distinguish existing credit risk characteristics from changes in underlying financial conditions.
 
-### Econometric Framework
+#### 5.2 Econometric Framework
 
-The research separates three distinct empirical questions: the determinants of existing spreads, contemporaneous spread movements, and forward credit repricing.
+The empirical methodology separates three distinct questions: what explains existing credit spreads, how equity and credit markets move contemporaneously, and whether structural risk factors anticipate future credit repricing.
 
 | Regression Framework | Dependent Variable |
-|---|---|
-| Spread-Level Regression | Current OAS |
+| :--- | :--- |
+| Spread-Level Regression | Current option-adjusted spread |
 | Contemporaneous Regression | Change in OAS over the observation period |
 | Forward Regression | Subsequent change in OAS over the forecast horizon |
 
 The general panel regression specification is:
 
-$$
-Y_{i,t} = \alpha_i + \gamma_t + \beta^{\top}X_{i,t} + \epsilon_{i,t}
-$$
+```math
+Y_{i,t} = \alpha_i + \gamma_t + \boldsymbol{\beta}^{\top}\mathbf{X}_{i,t} + \varepsilon_{i,t}
+```
 
 where:
 
 - $Y_{i,t}$ represents the credit spread measure or spread change.
-- $X_{i,t}$ represents the explanatory risk factors.
+- $\mathbf{X}_{i,t}$ is the vector of explanatory risk factors.
 - $\alpha_i$ captures entity-specific fixed effects.
 - $\gamma_t$ captures time-specific fixed effects.
-- $\beta$ represents the estimated factor sensitivities.
-- $\epsilon_{i,t}$ represents the residual.
+- $\boldsymbol{\beta}$ represents the estimated factor sensitivities.
+- $\varepsilon_{i,t}$ is the error term.
 
-Pooled OLS, sector and date fixed effects, and entity and date fixed effects are compared to evaluate the stability of the estimated relationships.
+The analysis compares pooled ordinary least squares, sector and date fixed effects, and entity and date fixed effects.
 
-Regression results are assessed using standardized coefficients, basis-point sensitivities, explanatory power, and statistical significance adjusted for multiple testing.
+Regression results are evaluated using standardized coefficients, economic sensitivities expressed in basis points, explanatory power, and statistical significance adjusted for multiple testing.
 
-### Spread Valuation and Relative Value
+#### 5.3 Forward Credit Spread Modeling
 
-To evaluate the incremental information contained in structural risk factors, the forecasting framework incorporates three measures of existing credit valuation:
+Absolute forward credit spread changes are defined as:
+
+```math
+\Delta_h OAS_{i,t} = OAS_{i,t+h} - OAS_{i,t}
+```
+
+where $h$ represents the forecasting horizon.
+
+The analysis evaluates forecasting horizons of 1, 4, 8, 13, 26, and 52 weeks.
+
+Predictor lags and forecasting horizons are examined separately to assess whether structural credit signals retain predictive information as they age.
+
+#### 5.4 Relative-Value Framework
+
+The forecasting methodology incorporates three measures of existing credit valuation:
 
 - Current option-adjusted spread.
-- Current OAS relative to the issuer's historical spread average.
+- Current OAS relative to the issuer's trailing historical spread average.
 - Current OAS relative to comparable issuers.
 
-The peer-relative forecasting target is defined as:
+Historical spread deviation is defined as:
 
-$$
-\Delta OAS_{i,t+h}^{relative}
-=
-\Delta OAS_{i,t+h}
--
-\operatorname{Median}(\Delta OAS_{peer,t+h})
-$$
+```math
+G_{i,t}^{\mathrm{hist}} = OAS_{i,t} - \frac{1}{52}\sum_{k=1}^{52}OAS_{i,t-k}
+```
 
-This specification distinguishes absolute credit spread movements from repricing relative to comparable credits.
+The expression illustrates the historical valuation gap using a complete 52-week trailing window. The implemented framework permits a minimum-observation requirement within that window and excludes the current observation.
 
-Peer comparisons incorporate subsector and duration classifications where sufficient observations are available.
+Peer-relative spread deviation is defined as:
 
-### Predictive Modeling
+```math
+G_{i,t}^{\mathrm{peer}} = OAS_{i,t} - \operatorname{Median}_{j\in\mathcal{P}_i(t)}(OAS_{j,t})
+```
 
-Forward credit spread movements are evaluated across forecast horizons of 1, 4, 8, 13, 26, and 52 weeks.
+where $\mathcal{P}_i(t)$ represents the set of comparable issuers identified at the forecast origin.
 
-The forecasting analysis compares structural-factor models against current-OAS and mean-reversion benchmarks to determine whether equity and fundamental information improve predictive performance beyond existing credit valuation measures.
+The peer-relative forward forecasting target is:
 
-Predictor lags and forecasting horizons are evaluated separately to examine the persistence and decay of structural credit risk signals.
+```math
+\Delta_h OAS_{i,t}^{\mathrm{rel}} = \Delta_h OAS_{i,t} - \operatorname{Median}_{j\in\mathcal{P}_i(t)}(\Delta_h OAS_{j,t})
+```
 
-### Model Validation
+These measures distinguish absolute spread movements from credit repricing relative to comparable issuers.
 
-The predictive framework employs chronological training, validation, and holdout samples.
+#### 5.5 Model Validation
 
-Model specifications, predictor lags, and directional classification thresholds are selected using the validation observations before evaluation on later holdout dates. Overlapping outcome windows are purged at sample boundaries.
+The predictive methodology employs chronologically ordered training, validation, and holdout samples.
 
-Performance is assessed using:
+Model specifications, predictor lags, and directional classification thresholds are selected using validation observations before evaluation on subsequent holdout dates.
+
+Overlapping outcome windows are purged at sample boundaries. Future date fixed effects are excluded from forecasting specifications because they are not observable at the forecast origin.
+
+Model performance is assessed using:
 
 - Directional accuracy
 - Balanced accuracy
@@ -175,142 +198,157 @@ Performance is assessed using:
 - Out-of-sample R-squared
 - Incremental performance relative to benchmark models
 
-Future date fixed effects are excluded from the predictive specifications because they would not be observable at the forecast origin.
+Balanced accuracy is calculated as:
 
-## Empirical Findings
+```math
+\mathrm{Balanced\ Accuracy} = \frac{1}{2}\left(\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right)
+```
 
-### Structural Determinants of Credit Spreads
+A balanced accuracy of 50% represents the no-skill benchmark for the binary classification of credit spread widening and tightening.
 
-The final issuer and date fixed-effects specification identifies statistically significant relationships between corporate credit spreads, financial leverage, equity volatility, and long-term equity performance.
+### 6. Empirical Findings
+
+#### 6.1 Structural Determinants of Corporate Credit Spreads
+
+The final issuer and date fixed-effects regression identifies statistically significant relationships between corporate credit spreads, financial leverage, equity volatility, and long-term equity performance.
 
 | Risk Factor | OAS Sensitivity per 1 pp Increase | Standardized Coefficient |
-|---|---:|---:|
+| :--- | ---: | ---: |
 | 30-Day Equity Volatility | +1.554 bps | +0.411 |
 | Debt-to-Assets | +1.041 bps | +0.120 |
 | 52-Week Equity Momentum | −0.194 bps | −0.159 |
 
-The results indicate that higher equity volatility and leverage are associated with wider credit spreads, while stronger long-term equity performance is associated with tighter spreads.
+*Source: Final Model 7, weekly issuer and date fixed-effects specification.*
 
-Equity volatility exhibits the largest standardized coefficient among these three factors.
+Higher equity volatility and leverage are associated with wider corporate credit spreads, while stronger long-term equity performance is associated with tighter spreads.
 
-The highlighted relationships remain statistically significant after adjustment for multiple testing. These estimates represent conditional associations rather than causal effects.
+Equity volatility exhibits the largest standardized coefficient among the three highlighted factors.
 
-### Explanatory Power Across Model Specifications
+The estimated relationships remain statistically significant after adjustment for multiple testing. The coefficients represent conditional associations rather than causal effects.
+
+#### 6.2 Explanatory Power Across Regression Specifications
 
 The following results compare regression specifications using a matched sample of 60,000 weekly issuer-level observations.
 
 | Regression Specification | Total In-Sample R² |
-|---|---:|
-| Pooled OLS | 37.81% |
+| :--- | ---: |
+| Pooled Ordinary Least Squares | 37.81% |
 | Sector and Date Fixed Effects | 56.83% |
 | Issuer and Date Fixed Effects | 79.75% |
 
-Issuer and date fixed effects alone explain 74.65% of total spread variation. Including structural risk factors increases total explanatory power by 5.10 percentage points.
+Issuer and date fixed effects alone explain 74.65% of total spread variation. Incorporating structural risk factors increases total explanatory power by 5.10 percentage points.
 
-The combined model explains 20.11% of the variation remaining after accounting for issuer and date fixed effects.
+The combined specification explains 20.11% of the variation remaining after accounting for issuer and date fixed effects.
 
-These results demonstrate the explanatory contribution of structural risk factors after controlling for persistent issuer differences and common market movements. They do not represent out-of-sample forecasting performance.
+These results demonstrate the explanatory contribution of structural risk factors after controlling for persistent issuer differences and common market movements.
 
-### Equity and Credit Market Co-Movement
+The reported R² values represent in-sample explanatory fit rather than out-of-sample predictive performance.
 
-The contemporaneous regressions indicate an inverse relationship between equity returns and credit spread movements.
+#### 6.3 Contemporaneous Equity–Credit Relationships
+
+The contemporaneous regressions identify an inverse relationship between equity returns and corporate credit spread movements.
 
 In the one-week issuer and date fixed-effects specification, a one-percentage-point increase in weekly equity return is associated with approximately 0.83 basis points of contemporaneous OAS tightening.
 
-The relationship is consistent with the economic intuition underlying structural credit risk theory. However, contemporaneous co-movement does not establish that equity markets systematically lead corporate bond markets.
+The relationship is consistent with the economic intuition underlying structural credit risk theory. However, contemporaneous co-movement does not establish that equity market information systematically leads corporate bond markets.
 
-### Out-of-Sample Forecasting Performance
+#### 6.4 Out-of-Sample Predictive Performance
 
 The table below presents selected four-week holdout balanced accuracy results from the final predictive framework.
 
 | Forecast Target | OAS Only | Mean Reversion | Mean Reversion + Structural Factors |
-|---|---:|---:|---:|
+| :--- | ---: | ---: | ---: |
 | Absolute — Issuer-Maturity Bucket | 54.40% | 52.45% | 52.49% |
-| Absolute — Individual Bond | 54.91% | 52.37% | 52.15% |
+| Absolute — Individual Security | 54.91% | 52.37% | 52.15% |
 | Peer-Relative — Issuer-Maturity Bucket | 54.07% | 56.28% | 56.21% |
-| Peer-Relative — Individual Bond | 53.44% | 56.23% | 56.16% |
+| Peer-Relative — Individual Security | 53.44% | 56.23% | 56.16% |
 
-Balanced accuracy measures the average correct classification rate across spread widening and tightening observations. A value of 50% represents the no-skill benchmark.
+*Source: Final Model 7, selected four-week chronological holdout results.*
 
-The results suggest that historical and peer-relative spread valuation measures provide a stronger foundation for relative credit spread forecasting.
+The results indicate that historical and peer-relative spread valuation measures provide a more competitive foundation for relative credit spread forecasting.
 
-Adding structural risk factors does not consistently improve directional forecasting performance beyond the mean-reversion benchmark. Differences in incremental predictive performance remain statistically uncertain.
+Adding structural risk factors does not consistently improve directional forecasting performance beyond the mean-reversion benchmark. The estimated incremental improvements remain statistically uncertain.
 
-## Research Conclusion
+### 7. Portfolio Management Applications
 
-The empirical results support the relevance of equity volatility, financial leverage, and equity momentum in explaining corporate credit spread behavior.
+The research considers how structural credit risk information can complement fundamental credit analysis and institutional fixed-income portfolio management.
 
-However, the ability of these variables to explain existing credit spreads does not necessarily translate into reliable forecasts of subsequent spread movements.
-
-The predictive analysis indicates that information already embedded in credit spreads provides a more competitive forecasting benchmark. Structural factors are therefore most useful as complementary inputs for assessing the underlying risks associated with existing spread compensation.
-
-## Portfolio Management Applications
-
-The research examines how structural credit risk information can complement the existing fundamental and quantitative investment process.
-
-| Application | Research Relevance |
-|---|---|
-| Fundamental Credit Research | Incorporate equity-implied risk information alongside issuer financial analysis |
-| Relative-Value Analysis | Investigate spread differences relative to comparable issuers and historical valuation |
-| Security Selection | Compare securities with similar characteristics but different underlying risk profiles |
-| Portfolio Construction | Complement assessments of sector exposure, spread risk, and issuer concentration |
+| Investment Application | Research Contribution |
+| :--- | :--- |
+| Fundamental Credit Research | Incorporate equity-implied risk information alongside financial statement and capital structure analysis |
+| Relative-Value Analysis | Examine spread compensation relative to comparable issuers and historical valuation |
+| Security Selection | Evaluate securities with similar bond characteristics but different underlying risk profiles |
+| Portfolio Construction | Complement assessments of issuer concentration, sector allocation, and spread risk |
 | Risk Monitoring | Identify changes in structural risk that warrant further credit investigation |
 
-A comparatively wide credit spread may reflect deteriorating fundamentals, liquidity constraints, or other sources of risk rather than mispricing alone.
+A comparatively wide credit spread does not necessarily represent an attractive valuation. It may reflect deteriorating fundamentals, liquidity limitations, structural bond characteristics, or other sources of credit risk.
 
-The framework is intended to support analyst investigation and investment judgment, rather than function as an independent trading strategy.
+The framework is intended to support analyst investigation and investment judgment rather than function as an independent trading strategy.
 
-## Technical Implementation
+### 8. Technical Implementation
 
-- Python
-- pandas
-- NumPy
-- statsmodels
-- Jupyter Notebook
-- Microsoft Excel
-- Bloomberg
+| Category | Tools and Methods |
+| :--- | :--- |
+| Programming | Python |
+| Data Processing | pandas, NumPy |
+| Econometric Modeling | statsmodels |
+| Research Environment | Jupyter Notebook |
+| Financial Analysis | Microsoft Excel |
+| Financial Data | Bloomberg |
+| Quantitative Techniques | Panel Regression, Fixed Effects, Factor Modeling, Predictive Analytics, Backtesting |
 
-The analytical implementation incorporates financial data processing, factor construction, panel regression, statistical validation, and historical forecasting analysis.
+### 9. Repository Contents
 
-## Repository Contents
-
-The original notebooks document the CDS spread research that established the foundation of the broader structural credit risk framework.
+The original research notebooks document the CDS spread analysis that established the foundation of the expanded structural credit risk framework.
 
 | File | Description |
-|---|---|
-| [Regression V4.ipynb](Regression%20V4.ipynb) | Original regression analysis and structural factor modeling |
-| [Updated Graphs.ipynb](Updated%20Graphs.ipynb) | Original research visualizations and exploratory analysis |
+| :--- | :--- |
+| [Regression V4.ipynb](Regression%20V4.ipynb) | Original structural credit risk regression analysis |
+| [Updated Graphs.ipynb](Updated%20Graphs.ipynb) | Original empirical visualizations and exploratory analysis |
 
-The expanded corporate bond OAS research is summarized in this README. The later OAS research notebooks and supporting outputs are not yet included in the public repository.
+The expanded corporate bond OAS research is summarized in this report. The corresponding final OAS notebooks and supporting research outputs are not yet included in the public repository.
 
-Reproduction of the complete analysis requires access to the corresponding Bloomberg data and current research code.
+Complete reproduction of the expanded analysis requires access to the corresponding research code and authorized financial data.
 
-## Limitations
+### 10. Research Limitations
 
-- The framework employs observable structural risk proxies rather than directly estimating firm asset values or structural default probabilities.
-- Credit spreads reflect liquidity premiums, market conditions, optionality, and risk compensation in addition to default risk.
-- Historical factor relationships may vary across economic and market regimes.
+The interpretation of the empirical results is subject to several limitations.
+
+- Observable equity and fundamental characteristics are used as structural risk proxies rather than direct estimates of firm asset values and default probabilities.
+- Corporate credit spreads reflect liquidity premiums, risk compensation, market conditions, and embedded optionality in addition to structural default risk.
+- Historical factor relationships may vary across economic and credit market regimes.
 - Approximate financial reporting lags and historical constituent and rating snapshots limit strict point-in-time interpretation.
-- Overlapping forecast horizons and common market shocks reduce the number of independent observations.
+- Overlapping forecasting horizons and common market shocks reduce the number of independent observations.
 - Repeated holdout evaluation across research iterations limits independent confirmation of predictive performance.
-- Statistical associations and explanatory power do not establish causality or economic profitability.
+- Statistical significance and explanatory power do not establish causality or economic profitability.
 
-Further research should incorporate point-in-time financial information, additional walk-forward validation, transaction costs, liquidity considerations, and the stability of relative-value signals.
+Further research should incorporate point-in-time financial information, additional walk-forward validation, matched-security comparisons, liquidity considerations, and transaction costs.
 
-## Data Availability
+### 11. Conclusion
 
-The research utilizes proprietary Bloomberg financial data. Access and redistribution of underlying datasets are subject to applicable licensing and institutional restrictions.
+The empirical findings support the relevance of equity volatility, leverage, and long-term equity momentum in explaining corporate credit spreads.
 
-## References
+However, the explanatory contribution of structural risk factors does not consistently translate into incremental out-of-sample forecasting performance.
 
-Merton, R. C. (1974). On the Pricing of Corporate Debt: The Risk Structure of Interest Rates. *The Journal of Finance*, 29(2), 449–470.
+Existing spread valuation measures provide a more competitive starting point for directional credit spread forecasting. Structural factors are therefore most useful as complementary analytical inputs for assessing the risks underlying existing credit spread compensation.
 
-Akpabio, A. (2026). *Equity Signals in Credit Risk: A Merton-Inspired Approach to Corporate Bond Selection*. Fixed Income Quantitative Research, David S. Kidwell Funds Enterprise.
+The research illustrates the distinction between explaining credit risk and predicting credit repricing, while providing a framework for integrating equity market information into fundamental credit research and fixed-income portfolio analysis.
 
-## Author
+### Data Availability
+
+This research utilizes proprietary Bloomberg financial data. Access and redistribution of underlying datasets are subject to applicable licensing agreements and institutional policies.
+
+### References
+
+Merton, R. C. (1974). On the Pricing of Corporate Debt: The Risk Structure of Interest Rates. *The Journal of Finance, 29*(2), 449–470. https://doi.org/10.1111/j.1540-6261.1974.tb03058.x
+
+Akpabio, A. (2026). *Equity Signals in Credit Risk: A Merton-Inspired Approach to Corporate Bond Selection*. David S. Kidwell Funds Enterprise, Carlson School of Management.
+
+### Author
 
 **Anne Akpabio**  
-MS in Finance  
 Carlson School of Management, University of Minnesota
+
+Portfolio Construction · Quantitative Investment Research · Fixed Income · Risk Analytics
 
 [LinkedIn](https://www.linkedin.com/in/anne-akpabio/)
