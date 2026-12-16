@@ -247,7 +247,6 @@ The final issuer and date fixed-effects regression identifies statistically sign
 | Debt-to-Assets | +1.041 bps | +0.120 |
 | 52-Week Equity Momentum | −0.194 bps | −0.159 |
 
-*Source: Final Model 7, weekly issuer and date fixed-effects specification.*
 
 Higher equity volatility and leverage are associated with wider corporate credit spreads, while stronger long-term equity performance is associated with tighter spreads.
 
@@ -292,7 +291,6 @@ The table below presents selected four-week holdout balanced accuracy results fr
 | Peer-Relative — Issuer-Maturity Bucket | 54.07% | 56.28% | 56.21% |
 | Peer-Relative — Individual Security | 53.44% | 56.23% | 56.16% |
 
-*Source: Final Model 7, selected four-week chronological holdout results.*
 
 The results indicate that historical and peer-relative spread valuation measures provide a more competitive foundation for relative credit spread forecasting.
 
