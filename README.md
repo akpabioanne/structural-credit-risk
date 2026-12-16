@@ -324,18 +324,39 @@ The framework is intended to support analyst investigation and investment judgme
 | Financial Data | Bloomberg |
 | Quantitative Techniques | Panel Regression, Fixed Effects, Factor Modeling, Predictive Analytics, Backtesting |
 
+
 ### 9. Repository Contents
 
-The original research notebooks document the CDS spread analysis that established the foundation of the expanded structural credit risk framework.
+The repository documents the original CDS-based structural credit research and its subsequent extension to corporate bond OAS modeling, credit spread forecasting, and relative-value analysis.
 
-| File | Description |
-| :--- | :--- |
-| [Regression V4.ipynb](Regression%20V4.ipynb) | Original structural credit risk regression analysis |
-| [Updated Graphs.ipynb](Updated%20Graphs.ipynb) | Original empirical visualizations and exploratory analysis |
+#### 9.1 Structural Credit Risk — CDS Research
 
-The expanded corporate bond OAS research is summarized in this report. The corresponding final OAS notebooks and supporting research outputs are not yet included in the public repository.
+| Research Material | Description | Download |
+| :--- | :--- | :---: |
+| [Structural Credit Model](./cds_structural_credit_model.ipynb) | Structural credit risk modeling and regression analysis using CDS spreads. | [Download](./cds_structural_credit_model.ipynb?raw=true) |
+| [Empirical Visualizations](./cds_empirical_visualizations.ipynb) | Exploratory data analysis, factor sensitivities, and credit spread distributions. | [Download](./cds_empirical_visualizations.ipynb?raw=true) |
+| [Historical CDS Dataset](./cds_historical_data.xlsx) | Historical credit spreads, issuer fundamentals, equity volatility, and momentum. | [Download](./cds_historical_data.xlsx?raw=true) |
+| [Bloomberg Data Template](./cds_bloomberg_data_template.xlsx) | Financial data collection template supporting structural credit analysis. | [Download](./cds_bloomberg_data_template.xlsx?raw=true) |
+| [CDS Research Presentation](./cds_research_presentation.pptx) | Research methodology, empirical findings, and conclusions from the initial CDS analysis. | [Download](./cds_research_presentation.pptx?raw=true) |
 
-Complete reproduction of the expanded analysis requires access to the corresponding research code and authorized financial data.
+#### 9.2 Corporate Bond OAS and Relative-Value Research
+
+| Research Material | Description | Download |
+| :--- | :--- | :---: |
+| [Corporate Bond OAS Model](./corporate%20bond%20oas%20relative%20value%20model.ipynb) | Panel econometrics, structural factor analysis, forward spread forecasting, and peer-relative valuation. | [Download](./corporate%20bond%20oas%20relative%20value%20model.ipynb?raw=true) |
+| [Corporate Bond OAS Research Presentation](./corporate_bond_oas_research_presentation.pptx) | Expanded research methodology, empirical results, predictive performance, and portfolio management applications. | [Download](./corporate_bond_oas_research_presentation.pptx?raw=true) |
+| [Corporate Bond Relative-Value Tool](./Corporate%20Bond%20Relative%20Value%20Tool.xlsm) | Excel-based analytical framework supporting corporate bond comparison and relative-value assessment. | [Download](./Corporate%20Bond%20Relative%20Value%20Tool.xlsm?raw=true) |
+
+#### 9.3 Download and Reproducibility
+
+The research materials can be accessed individually using the links above or collectively by downloading the complete repository.
+
+[Download Complete Repository (ZIP)](https://github.com/akpabioanne/structural-credit-risk/archive/refs/heads/main.zip)
+
+The full corporate bond OAS dataset is not included in the repository due to its size. The corresponding research notebook, saved analytical outputs, methodology, and presentation remain available for review.
+
+Full empirical replication requires compatible financial data, the appropriate Python dependencies, and correctly configured input file paths.
+
 
 ### 10. Research Limitations
 
