@@ -342,7 +342,6 @@ This research utilizes proprietary Bloomberg financial data. Access and redistri
 
 Merton, R. C. (1974). On the Pricing of Corporate Debt: The Risk Structure of Interest Rates. *The Journal of Finance, 29*(2), 449–470. https://doi.org/10.1111/j.1540-6261.1974.tb03058.x
 
-Akpabio, A. (2026). *Equity Signals in Credit Risk: A Merton-Inspired Approach to Corporate Bond Selection*. David S. Kidwell Funds Enterprise, Carlson School of Management.
 
 ### Author
 
