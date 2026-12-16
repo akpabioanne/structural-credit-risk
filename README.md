@@ -149,37 +149,66 @@ The analysis evaluates forecasting horizons of 1, 4, 8, 13, 26, and 52 weeks.
 
 Predictor lags and forecasting horizons are examined separately to assess whether structural credit signals retain predictive information as they age.
 
+
 #### 5.4 Relative-Value Framework
 
 The forecasting methodology incorporates three measures of existing credit valuation:
 
-- Current option-adjusted spread.
+- Current option-adjusted spread (OAS).
 - Current OAS relative to the issuer's trailing historical spread average.
 - Current OAS relative to comparable issuers.
 
-Historical spread deviation is defined as:
+**Historical Spread Deviation**
 
 ```math
-G_{i,t}^{\mathrm{hist}} = OAS_{i,t} - \frac{1}{52}\sum_{k=1}^{52}OAS_{i,t-k}
+G_{i,t}^{\mathrm{hist}}
+=
+\mathrm{OAS}_{i,t}
+-
+\frac{1}{52}
+\sum_{k=1}^{52}
+\mathrm{OAS}_{i,t-k}
 ```
 
 The expression illustrates the historical valuation gap using a complete 52-week trailing window. The implemented framework permits a minimum-observation requirement within that window and excludes the current observation.
 
-Peer-relative spread deviation is defined as:
+**Peer-Relative Spread Deviation**
 
 ```math
-G_{i,t}^{\mathrm{peer}} = OAS_{i,t} - \operatorname{Median}_{j\in\mathcal{P}_i(t)}(OAS_{j,t})
+G_{i,t}^{\mathrm{peer}}
+=
+\mathrm{OAS}_{i,t}
+-
+\mathrm{median}_{j \in \mathcal{P}_i(t)}
+\left(\mathrm{OAS}_{j,t}\right)
 ```
 
-where $\mathcal{P}_i(t)$ represents the set of comparable issuers identified at the forecast origin.
+The peer group consists of comparable issuers identified at the forecast origin, excluding the target issuer.
 
-The peer-relative forward forecasting target is:
+**Peer-Relative Forward Spread Change**
+
+The absolute forward spread change over horizon $h$ is defined as:
 
 ```math
-\Delta_h OAS_{i,t}^{\mathrm{rel}} = \Delta_h OAS_{i,t} - \operatorname{Median}_{j\in\mathcal{P}_i(t)}(\Delta_h OAS_{j,t})
+\Delta_h \mathrm{OAS}_{i,t}
+=
+\mathrm{OAS}_{i,t+h}
+-
+\mathrm{OAS}_{i,t}
 ```
 
-These measures distinguish absolute spread movements from credit repricing relative to comparable issuers.
+The corresponding peer-relative forecasting target is:
+
+```math
+\Delta_h \mathrm{OAS}_{i,t}^{\mathrm{rel}}
+=
+\Delta_h \mathrm{OAS}_{i,t}
+-
+\mathrm{median}_{j \in \mathcal{P}_i(t)}
+\left(\Delta_h \mathrm{OAS}_{j,t}\right)
+```
+
+These measures distinguish absolute credit spread movements from repricing relative to comparable issuers, providing a framework for evaluating relative valuation and incremental forecasting performance.
 
 #### 5.5 Model Validation
 
