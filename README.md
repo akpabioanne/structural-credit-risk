@@ -325,7 +325,6 @@ The framework is intended to support analyst investigation and investment judgme
 | Quantitative Techniques | Panel Regression, Fixed Effects, Factor Modeling, Predictive Analytics, Backtesting |
 
 
-### 9. Repository Contents
 
 ### 9. Repository Contents
 
