@@ -327,38 +327,229 @@ The framework is intended to support analyst investigation and investment judgme
 
 ### 9. Repository Contents
 
-The repository documents the original CDS-based structural credit research and its subsequent extension to corporate bond OAS modeling, credit spread forecasting, and relative-value analysis.
+### 9. Repository Contents
+
+The repository documents the original CDS-based structural credit research and its subsequent extension to corporate bond OAS modeling, credit spread forecasting, and relative-value analysis. Research materials include the historical datasets, Bloomberg data collection workbooks, Python research notebooks, presentations, and supporting analytical tools.
 
 #### 9.1 Structural Credit Risk — CDS Research
 
 | Research Material | Description | Download |
-| :--- | :--- | :---: |
-| [Structural Credit Model](./cds_structural_credit_model.ipynb) | Structural credit risk modeling and regression analysis using CDS spreads. | [Download](./cds_structural_credit_model.ipynb?raw=true) |
-| [Empirical Visualizations](./cds_empirical_visualizations.ipynb) | Exploratory data analysis, factor sensitivities, and credit spread distributions. | [Download](./cds_empirical_visualizations.ipynb?raw=true) |
-| [Historical CDS Dataset](./cds_historical_data.xlsx) | Historical credit spreads, issuer fundamentals, equity volatility, and momentum. | [Download](./cds_historical_data.xlsx?raw=true) |
-| [Bloomberg Data Template](./cds_bloomberg_data_template.xlsx) | Financial data collection template supporting structural credit analysis. | [Download](./cds_bloomberg_data_template.xlsx?raw=true) |
-| [CDS Research Presentation](./cds_research_presentation.pptx) | Research methodology, empirical findings, and conclusions from the initial CDS analysis. | [Download](./cds_research_presentation.pptx?raw=true) |
+|---|---|---|
+| [CDS Structural Credit Model](cds_structural_credit_model.ipynb) | Structural credit risk modeling, factor analysis, and econometric assessment of CDS spreads. | [Download](cds_structural_credit_model.ipynb?raw=true) |
+| [CDS Empirical Visualizations](cds_empirical_visualizations.ipynb) | Exploratory data analysis, sector-level factor distributions, equity performance, and credit spread behavior. | [Download](cds_empirical_visualizations.ipynb?raw=true) |
+| [Historical CDS Dataset](cds_historical_data.xlsx) | Historical CDS spreads, issuer fundamentals, equity volatility, and equity market data supporting the empirical analysis. | [Download](cds_historical_data.xlsx?raw=true) |
+| [CDS Bloomberg Data Collection Workbook](cds_bloomberg_data_template.xlsx) | Bloomberg-linked workbook documenting the financial data collection process for the original CDS research. | [Download](cds_bloomberg_data_template.xlsx?raw=true) |
+| [CDS Research Presentation](cds_research_presentation.pptx) | Research methodology, empirical findings, and conclusions from the initial structural credit risk analysis. | [Download](cds_research_presentation.pptx?raw=true) |
 
 #### 9.2 Corporate Bond OAS and Relative-Value Research
 
 | Research Material | Description | Download |
-| :--- | :--- | :---: |
-| [Corporate Bond OAS Model](./corporate%20bond%20oas%20relative%20value%20model.ipynb) | Panel econometrics, structural factor analysis, forward spread forecasting, and peer-relative valuation. | [Download](./corporate%20bond%20oas%20relative%20value%20model.ipynb?raw=true) |
-| [Corporate Bond OAS Research Presentation](./corporate_bond_oas_research_presentation.pptx) | Expanded research methodology, empirical results, predictive performance, and portfolio management applications. | [Download](./corporate_bond_oas_research_presentation.pptx?raw=true) |
-| [Corporate Bond Relative-Value Tool](./Corporate%20Bond%20Relative%20Value%20Tool.xlsm) | Excel-based analytical framework supporting corporate bond comparison and relative-value assessment. | [Download](./Corporate%20Bond%20Relative%20Value%20Tool.xlsm?raw=true) |
+|---|---|---|
+| [Corporate Bond OAS Model](corporate%20bond%20oas%20relative%20value%20model.ipynb) | Integrated research framework incorporating panel econometrics, structural factor analysis, forward spread forecasting, and peer-relative valuation. | [Download](corporate%20bond%20oas%20relative%20value%20model.ipynb?raw=true) |
+| [Historical Corporate Bond Dataset](GVI%20MEMB%202026%20-%20Hard%20Pull%20Sept%202026.xlsx) | Historical corporate bond spreads, duration, equity market characteristics, and issuer fundamentals used in the empirical analysis. | [Download](GVI%20MEMB%202026%20-%20Hard%20Pull%20Sept%202026.xlsx?raw=true) |
+| [Corporate Bond Bloomberg Data Collection Workbook](GVI%20MEMB%20-%20Updated%20Sept%202026%20-%20Live.xlsx) | Bloomberg-linked workbook supporting corporate bond data collection and historical dataset updates. | [Download](GVI%20MEMB%20-%20Updated%20Sept%202026%20-%20Live.xlsx?raw=true) |
+| [Corporate Bond OAS Research Presentation](corporate_bond_oas_research_presentation.pptx) | Research methodology, empirical results, out-of-sample predictive performance, and portfolio management applications. | [Download](corporate_bond_oas_research_presentation.pptx?raw=true) |
+| [Corporate Bond Relative-Value Tool](Corporate%20Bond%20Relative%20Value%20Tool.xlsm) | Excel-based analytical framework supporting corporate bond comparison and relative-value assessment. | [Download](Corporate%20Bond%20Relative%20Value%20Tool.xlsm?raw=true) |
 
-#### 9.3 Download and Reproducibility
+#### 9.3 Repository Structure
 
-The research materials can be accessed individually using the links above or collectively by downloading the complete repository.
+```text
+structural-credit-risk/
+├── README.md
+├── cds_structural_credit_model.ipynb
+├── cds_empirical_visualizations.ipynb
+├── cds_historical_data.xlsx
+├── cds_bloomberg_data_template.xlsx
+├── cds_research_presentation.pptx
+├── corporate bond oas relative value model.ipynb
+├── GVI MEMB 2026 - Hard Pull Sept 2026.xlsx
+├── GVI MEMB - Updated Sept 2026 - Live.xlsx
+├── corporate_bond_oas_research_presentation.pptx
+└── Corporate Bond Relative Value Tool.xlsm
+```
+
+#### 9.4 Download and Reproducibility
+
+The repository provides the historical input datasets and research notebooks supporting both phases of the analysis. The historical workbooks are intended to support empirical replication without requiring live Bloomberg connectivity, while the Bloomberg-linked workbooks document the underlying data collection process.
 
 [Download Complete Repository (ZIP)](https://github.com/akpabioanne/structural-credit-risk/archive/refs/heads/main.zip)
 
-The full corporate bond OAS dataset is not included in the repository due to its size. The corresponding research notebook, saved analytical outputs, methodology, and presentation remain available for review.
+##### 9.4.1 Environment Setup
 
-Full empirical replication requires compatible financial data, the appropriate Python dependencies, and correctly configured input file paths.
+The research is implemented in Python using Jupyter Notebook and supporting scientific computing, statistical modeling, and financial data processing libraries.
 
+Install the required Python dependencies:
 
-### 10. Research Limitations
+```bash
+pip install numpy pandas scipy matplotlib openpyxl statsmodels scikit-learn threadpoolctl ipython jupyter
+```
+
+##### 9.4.2 Repository Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/akpabioanne/structural-credit-risk.git
+cd structural-credit-risk
+```
+
+Alternatively, download and extract the complete repository using the ZIP link provided above.
+
+Maintain the original repository structure and filenames to ensure that the notebooks can locate their corresponding input datasets.
+
+Launch Jupyter Notebook from the repository directory:
+
+```bash
+jupyter notebook
+```
+
+##### 9.4.3 Notebook and Dataset Dependencies
+
+| Research Notebook | Required Historical Dataset |
+|---|---|
+| `cds_structural_credit_model.ipynb` | `cds_historical_data.xlsx` |
+| `cds_empirical_visualizations.ipynb` | `cds_historical_data.xlsx` |
+| `corporate bond oas relative value model.ipynb` | `GVI MEMB 2026 - Hard Pull Sept 2026.xlsx` |
+
+The Bloomberg-linked data collection workbooks are supplementary materials. They are not required for historical notebook execution when compatible historical data are available.
+
+##### 9.4.4 Reproducing the CDS Research
+
+1. Open `cds_structural_credit_model.ipynb`.
+2. Confirm that `cds_historical_data.xlsx` is located in the same directory.
+3. Configure the notebook's input file path as follows:
+
+```python
+file_path = "cds_historical_data.xlsx"
+```
+
+4. Restart the kernel and execute all notebook cells sequentially.
+5. Open `cds_empirical_visualizations.ipynb`.
+6. Configure the visualization notebook to reference the same historical CDS workbook.
+7. Execute the notebook cells to generate the exploratory visualizations and supporting empirical analysis.
+
+The original worksheet structure should be preserved to maintain compatibility with the data ingestion functions.
+
+##### 9.4.5 Reproducing the Corporate Bond OAS Research
+
+1. Open `corporate bond oas relative value model.ipynb`.
+2. Confirm that `GVI MEMB 2026 - Hard Pull Sept 2026.xlsx` is located in the repository directory.
+3. Verify that the workbook configuration is:
+
+```python
+WORKBOOK = "GVI MEMB 2026 - Hard Pull Sept 2026.xlsx"
+```
+
+4. Restart the notebook kernel and execute the integrated research cell.
+5. Review the generated analytical outputs and research visualizations.
+
+The corporate bond notebook integrates:
+
+- Historical data ingestion and validation.
+- Security-level and issuer-level panel construction.
+- Structural risk factor construction.
+- Pooled and fixed-effects regression analysis.
+- Forward credit spread forecasting.
+- Historical and peer-relative valuation analysis.
+- Out-of-sample model evaluation.
+- Benchmark comparisons and sensitivity analysis.
+- Research visualization and reporting.
+
+Generated analytical outputs are stored in the `GVI_Final_Research` directory.
+
+##### 9.4.6 Computational Considerations
+
+The corporate bond research incorporates 853,496 usable bond-level observations across 4,529 corporate bonds, 631 issuers, and 404 weekly observation dates.
+
+The computational framework evaluates multiple analytical granularities, regression specifications, predictor lags, and forecasting horizons. Execution time and memory requirements therefore vary according to available computational resources.
+
+The implementation incorporates checkpointing, controlled numerical threading, and fixed random seeds to improve computational efficiency and support consistency across research runs.
+
+##### 9.4.7 Bloomberg Connectivity and Data Availability
+
+The repository distinguishes between historical datasets and Bloomberg-linked data collection workbooks.
+
+Historical datasets are intended for offline empirical analysis. Refreshing the Bloomberg-linked workbooks requires authorized Bloomberg access and the appropriate Microsoft Excel add-in.
+
+Access, use, and redistribution of Bloomberg-sourced financial data remain subject to applicable licensing agreements and institutional data policies.
+
+### 10. Reproducibility
+
+The repository contains the historical datasets, research notebooks, and supporting analytical materials necessary to replicate the empirical methodology. The CDS and corporate bond OAS research frameworks are designed to operate independently using their corresponding historical datasets.
+
+#### 10.1 System Requirements
+
+- Python 3
+- Jupyter Notebook
+- Microsoft Excel (for reviewing supplementary analytical workbooks)
+
+Install the required Python dependencies:
+
+```bash
+pip install numpy pandas scipy matplotlib openpyxl statsmodels scikit-learn threadpoolctl ipython jupyter
+```
+
+#### 10.2 Download and Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/akpabioanne/structural-credit-risk.git
+cd structural-credit-risk
+```
+
+Alternatively, [download the complete repository as a ZIP file](https://github.com/akpabioanne/structural-credit-risk/archive/refs/heads/main.zip).
+
+Launch Jupyter Notebook:
+
+```bash
+jupyter notebook
+```
+
+#### 10.3 Research Notebook Dependencies
+
+| Research Notebook | Historical Input Dataset |
+|---|---|
+| `cds_structural_credit_model.ipynb` | `cds_historical_data.xlsx` |
+| `cds_empirical_visualizations.ipynb` | `cds_historical_data.xlsx` |
+| `corporate bond oas relative value model.ipynb` | `GVI MEMB 2026 - Hard Pull Sept 2026.xlsx` |
+
+The notebooks and their corresponding historical datasets should remain in the same directory. Input file paths and worksheet names must match those specified in the research code.
+
+#### 10.4 Execution Workflow
+
+1. Install the required Python dependencies.
+2. Download or clone the complete repository.
+3. Open the relevant research notebook.
+4. Confirm the dataset filename and input path.
+5. Restart the kernel and execute all notebook cells sequentially.
+6. Review the generated statistical results, visualizations, and model evaluation outputs.
+
+The corporate bond OAS notebook generates its analytical outputs within the `GVI_Final_Research` directory.
+
+#### 10.5 Reproducibility Controls
+
+The corporate bond research incorporates several controls to support consistency and computational reliability:
+
+- Fixed random seeds for sampling and model evaluation.
+- Chronologically ordered training, validation, and holdout datasets.
+- Purging of overlapping forecasting windows at sample boundaries.
+- Validation-based model and classification threshold selection.
+- Data quality checks and documented observation exclusions.
+- Checkpointing and controlled numerical threading.
+- Benchmark comparisons and statistical significance testing.
+
+Computational requirements may vary depending on system memory, processing capacity, and Python library versions.
+
+#### 10.6 Bloomberg Connectivity
+
+Historical datasets are provided to support offline empirical analysis without requiring live Bloomberg connectivity.
+
+The supplementary Bloomberg-linked Excel workbooks document the original data collection process. Refreshing these workbooks requires authorized Bloomberg access and the appropriate Excel add-in.
+
+Access and redistribution of Bloomberg-sourced data remain subject to applicable licensing agreements and institutional policies.
+
+### 11. Research Limitations
 
 The interpretation of the empirical results is subject to several limitations.
 
@@ -372,7 +563,7 @@ The interpretation of the empirical results is subject to several limitations.
 
 Further research should incorporate point-in-time financial information, additional walk-forward validation, matched-security comparisons, liquidity considerations, and transaction costs.
 
-### 11. Conclusion
+### 12. Conclusion
 
 The empirical findings support the relevance of equity volatility, leverage, and long-term equity momentum in explaining corporate credit spreads.
 
